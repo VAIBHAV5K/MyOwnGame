@@ -439,6 +439,20 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_xw4fr"]
+script/source = "extends AnimatedSprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xw4fr"]
 size = Vector2(20, 46)
 
@@ -447,10 +461,16 @@ size = Vector2(20, 46)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=633374354]
 position = Vector2(2, -45)
 sprite_frames = SubResource("SpriteFrames_wljgo")
-animation = &"throw"
+animation = &"slide"
 autoplay = "idle"
-frame_progress = 0.97909755
+frame_progress = 0.09264833
+script = SubResource("GDScript_xw4fr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942117492]
 position = Vector2(2, -23)
 shape = SubResource("RectangleShape2D_xw4fr")
+
+[node name="SlideShape" type="CollisionPolygon2D" parent="." unique_id=1122479543]
+position = Vector2(-4, -6)
+polygon = PackedVector2Array(5, -20, 1, -27, -8, -24, -9, -12, -10, 5, 26, 6, 24, -5, 6, -9)
+disabled = true
