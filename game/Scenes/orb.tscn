@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://s0pmgqg464eq"]
+
+[ext_resource type="Texture2D" uid="uid://bdgp5ttpdcnfu" path="res://Assets/props/item_power_orb.png" id="1_caui3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryljl"]
+atlas = ExtResource("1_caui3")
+region = Rect2(0, 0, 24, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tb7o"]
+atlas = ExtResource("1_caui3")
+region = Rect2(24, 0, 24, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3x0a"]
+atlas = ExtResource("1_caui3")
+region = Rect2(48, 0, 24, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn4ky"]
+atlas = ExtResource("1_caui3")
+region = Rect2(72, 0, 24, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3w5g"]
+atlas = ExtResource("1_caui3")
+region = Rect2(96, 0, 24, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25wf1"]
+atlas = ExtResource("1_caui3")
+region = Rect2(120, 0, 24, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_olnk0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryljl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tb7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3x0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gn4ky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3w5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25wf1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=665220892]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=594849509]
+sprite_frames = SubResource("SpriteFrames_olnk0")
+frame_progress = 0.29028276

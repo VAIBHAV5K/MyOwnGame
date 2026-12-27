@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ddgyqld5eiwpx"]
+
+[ext_resource type="Texture2D" uid="uid://dva1kxne2xb03" path="res://Assets/props_red/props_red/grass_tuft.png" id="1_ewrq5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on02d"]
+atlas = ExtResource("1_ewrq5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm417"]
+atlas = ExtResource("1_ewrq5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qruad"]
+atlas = ExtResource("1_ewrq5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gyqa"]
+atlas = ExtResource("1_ewrq5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y1qba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_on02d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qm417")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qruad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gyqa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=213379036]
+sprite_frames = SubResource("SpriteFrames_y1qba")
+autoplay = "default"
+frame_progress = 0.59281117
