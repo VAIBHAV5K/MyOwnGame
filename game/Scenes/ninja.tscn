@@ -110,13 +110,13 @@ region = Rect2(320, 0, 160, 96)
 atlas = ExtResource("5_m7j3o")
 region = Rect2(480, 0, 160, 96)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_67q3u"]
-atlas = ExtResource("5_m7j3o")
-region = Rect2(640, 0, 160, 96)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t127"]
 atlas = ExtResource("5_m7j3o")
 region = Rect2(800, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67q3u"]
+atlas = ExtResource("5_m7j3o")
+region = Rect2(640, 0, 160, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7uc48"]
 atlas = ExtResource("5_m7j3o")
@@ -328,10 +328,10 @@ animations = [{
 "texture": SubResource("AtlasTexture_25til")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_67q3u")
+"texture": SubResource("AtlasTexture_6t127")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6t127")
+"texture": SubResource("AtlasTexture_67q3u")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7uc48")
@@ -339,9 +339,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vysyh")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"katana",
-"speed": 10.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -414,9 +414,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tvsgf")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"tessen",
-"speed": 10.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -456,14 +456,16 @@ func _process(delta: float) -> void:
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xw4fr"]
 size = Vector2(20, 46)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4jd58"]
+size = Vector2(60.5, 51)
+
 [node name="Ninja" type="CharacterBody2D" unique_id=1346357906]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=633374354]
 position = Vector2(2, -45)
 sprite_frames = SubResource("SpriteFrames_wljgo")
-animation = &"slide"
+animation = &"katana"
 autoplay = "idle"
-frame_progress = 0.09264833
 script = SubResource("GDScript_xw4fr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942117492]
@@ -473,4 +475,9 @@ shape = SubResource("RectangleShape2D_xw4fr")
 [node name="SlideShape" type="CollisionPolygon2D" parent="." unique_id=1122479543]
 position = Vector2(-4, -6)
 polygon = PackedVector2Array(5, -20, 1, -27, -8, -24, -9, -12, -10, 5, 26, 6, 24, -5, 6, -9)
+disabled = true
+
+[node name="KatanaShape" type="CollisionShape2D" parent="." unique_id=2049661255]
+position = Vector2(21.75, -24.5)
+shape = SubResource("RectangleShape2D_4jd58")
 disabled = true
