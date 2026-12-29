@@ -439,20 +439,6 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="GDScript" id="GDScript_xw4fr"]
-script/source = "extends AnimatedSprite2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xw4fr"]
 size = Vector2(20, 46)
 
@@ -460,7 +446,7 @@ size = Vector2(20, 46)
 size = Vector2(60.5, 51)
 
 [node name="Ninja" type="CharacterBody2D" unique_id=1346357906]
-z_index = 5
+z_index = 12
 scale = Vector2(0.71327865, 0.71327865)
 collision_layer = 2
 
@@ -471,7 +457,6 @@ sprite_frames = SubResource("SpriteFrames_wljgo")
 animation = &"slide"
 autoplay = "idle"
 frame_progress = 0.01766127
-script = SubResource("GDScript_xw4fr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942117492]
 z_index = 5
