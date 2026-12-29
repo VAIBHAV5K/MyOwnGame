@@ -11,7 +11,8 @@ const DASH_SPEED = 600
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var idle_shape: CollisionShape2D = $CollisionShape2D
 @onready var slide_shape: CollisionPolygon2D = $SlideShape
-@onready var katana_shape: CollisionShape2D = $KatanaShape
+@onready var attack_area: Area2D = $AttackArea
+@onready var katana_shape: CollisionShape2D = $AttackArea/KatanaShape
 
 
 
@@ -19,6 +20,15 @@ var action = ""
 var facing := 1
 var time_left = 0.0
 
+
+func _ready() -> void:
+	katana_shape.disabled = true
+	attack_area.body_entered.connect(_on_attack_hit)
+	add_to_group("player")
+
+func _on_attack_hit(body: Node2D) -> void:
+	if body.has_method("take_damage"):
+		body.take_damage()
 
 
 func _physics_process(delta: float) -> void:
@@ -57,17 +67,19 @@ func _physics_process(delta: float) -> void:
 			slide_shape.disabled = false
 			animated_sprite.play("slide")
 			
-		if Input.is_action_just_pressed("katana") and is_on_floor():
-			action = "katana"
-			idle_shape.disabled = true
-			katana_shape.disabled = false
-			animated_sprite.play("katana")
+		elif Input.is_action_just_pressed("katana") and is_on_floor():
+			#action = "katana"
+			#idle_shape.disabled = true
+			#katana_shape.disabled = false
+			#animated_sprite.play("katana")
+			start_attack("katana")
 			
 		elif Input.is_action_just_pressed("tessen") and is_on_floor():
-			action = "tessen"
-			idle_shape.disabled = true
-			katana_shape.disabled = false
-			animated_sprite.play("tessen")
+			#action = "tessen"
+			#idle_shape.disabled = true
+			#katana_shape.disabled = false
+			#animated_sprite.play("tessen")
+			start_attack("katana")
 			
 	elif action == "slide":
 		velocity.x = facing * SLIDE_SPEED
@@ -89,3 +101,9 @@ func _physics_process(delta: float) -> void:
 			katana_shape.disabled = true
 
 	move_and_slide()
+	
+func start_attack(attack_name: String) -> void:
+	action = attack_name
+	attack_area.scale = Vector2(facing, 1) 
+	katana_shape.disabled = false             
+	animated_sprite.play(attack_name)

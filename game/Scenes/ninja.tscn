@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ccqwdrpcoh26d"]
 
+[ext_resource type="Script" uid="uid://bunkn2gfi8rce" path="res://Scripts/ninja.gd" id="1_4jd58"]
 [ext_resource type="Texture2D" uid="uid://bkse7i3i8uk1n" path="res://Assets/characters/ninja/ninja_attack.png" id="1_xw4fr"]
 [ext_resource type="Texture2D" uid="uid://bouj7q31dfndb" path="res://Assets/shinobi/shinobi_attackcombo.png" id="2_xw4fr"]
 [ext_resource type="Texture2D" uid="uid://bu4sb5ldhpr62" path="res://Assets/shinobi/shinobi_idle.png" id="3_4jd58"]
@@ -449,6 +450,7 @@ size = Vector2(60.5, 51)
 z_index = 12
 scale = Vector2(0.71327865, 0.71327865)
 collision_layer = 2
+script = ExtResource("1_4jd58")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=633374354]
 z_index = 5
@@ -466,14 +468,18 @@ shape = SubResource("RectangleShape2D_xw4fr")
 
 [node name="SlideShape" type="CollisionPolygon2D" parent="." unique_id=1122479543]
 z_index = 5
-position = Vector2(-15, -3)
-scale = Vector2(1.9552976, 1.9552976)
+position = Vector2(-15.000003, -3)
+scale = Vector2(1.9552978, 1.9552978)
 polygon = PackedVector2Array(5, -20, 1, -27, -8, -24, -9, -12, -17.388657, 5.6257415, 33.24302, 4.0914483, 31.708723, -0.511431, 6, -9)
 disabled = true
 
-[node name="KatanaShape" type="CollisionShape2D" parent="." unique_id=2049661255]
+[node name="AttackArea" type="Area2D" parent="." unique_id=633768912]
+collision_layer = 0
+collision_mask = 4
+
+[node name="KatanaShape" type="CollisionShape2D" parent="AttackArea" unique_id=2049661255]
 z_index = 5
-position = Vector2(19.420189, -36.349518)
-scale = Vector2(1.9552976, 1.9552976)
+position = Vector2(19.420189, -36.34952)
+scale = Vector2(1.9552978, 1.9552978)
 shape = SubResource("RectangleShape2D_4jd58")
 disabled = true
