@@ -4,13 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://33bg4f7yik4l" path="res://Assets/environment/horror_tileset_32px.png" id="2_hbhfa"]
 [ext_resource type="Texture2D" uid="uid://djijo8xh0jpmv" path="res://Assets/props/torii_gate.png" id="3_yr2o4"]
 [ext_resource type="PackedScene" uid="uid://ccqwdrpcoh26d" path="res://Scenes/ninja.tscn" id="4_qqbn1"]
-[ext_resource type="Script" uid="uid://bunkn2gfi8rce" path="res://Scripts/ninja.gd" id="5_hbhfa"]
 [ext_resource type="PackedScene" uid="uid://cmcbjd5n56gt3" path="res://Scenes/killzone.tscn" id="5_ktxyt"]
 [ext_resource type="Texture2D" uid="uid://c5ne5q0w788td" path="res://Assets/props_red/props_red/skull_pile.png" id="6_c7uim"]
 [ext_resource type="Texture2D" uid="uid://ch3owkdt06abl" path="res://Assets/props_red/props_red/signpost.png" id="7_bvupf"]
 [ext_resource type="Texture2D" uid="uid://b16d1hie6t6hn" path="res://Assets/props_red/props_red/torii_gate.png" id="8_e0to1"]
 [ext_resource type="PackedScene" uid="uid://ddgyqld5eiwpx" path="res://Scenes/grass.tscn" id="9_li4jf"]
 [ext_resource type="Texture2D" uid="uid://c5gdewdn4ehn6" path="res://Assets/props_red/props_red/bamboo_cluster.png" id="10_ilo8n"]
+[ext_resource type="PackedScene" path="res://Assets/ui/hud.tscn" id="12_qqbn1"]
 [ext_resource type="PackedScene" uid="uid://cd4e6lfjkdno5" path="res://Scenes/enemy.tscn" id="12_yr2o4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1l0tm"]
@@ -435,7 +435,6 @@ use_kinematic_bodies = true
 [node name="Ninja" parent="." unique_id=1346357906 instance=ExtResource("4_qqbn1")]
 position = Vector2(56.966232, -16.092155)
 scale = Vector2(0.3917225, 0.38837725)
-script = ExtResource("5_hbhfa")
 
 [node name="Camera2D" type="Camera2D" parent="Ninja" unique_id=1023697859]
 position = Vector2(-0.049, -65.445)
@@ -501,3 +500,5 @@ shape = SubResource("RectangleShape2D_hbhfa")
 [node name="Enemy" parent="." unique_id=1791004327 instance=ExtResource("12_yr2o4")]
 position = Vector2(834, 37)
 scale = Vector2(0.47144324, 0.47144324)
+
+[node name="HUD" parent="." unique_id=285375097 instance=ExtResource("12_qqbn1")]

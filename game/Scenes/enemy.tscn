@@ -247,6 +247,9 @@ size = Vector2(63, 89)
 [node name="Enemy" type="CharacterBody2D" unique_id=1791004327]
 collision_layer = 4
 script = ExtResource("1_ghaa6")
+health = 3
+detect_range = 140.0
+attack_range = 25.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=101443516]
 sprite_frames = SubResource("SpriteFrames_a6sir")
