@@ -1,7 +1,5 @@
 extends CharacterBody2D
 
-@onready var game_manager: Node = $"../GameManager"
-
 const SPEED = 40.0
 
 @export var patrol_distance := 120.0
@@ -188,8 +186,9 @@ func take_damage(amount: int) -> void:
 	is_attacking = false
 	if health <= 0:
 		is_dead = true
+		get_tree().get_first_node_in_group("game_manager").add_kills()
 		health_bar.hide()
-		$CollisionShape2D.set_deferred("disabled", true)
+		set_deferred("collision_layer", 0)
 		set_physics_process(false)      # weapons fly past a dead body
 		sprite.play("death")
 	else:

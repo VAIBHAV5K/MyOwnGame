@@ -8,14 +8,14 @@ const SLIDE_TIME = 0.45
 const DASH_SPEED = 600
 const MAX_HEALTH = 100
 const BLADE_DAMAGE = 40                  # katana and tessen
-const KUNAI_ANIM = "throw_kunai"         # must match your animation names
-const SHURIKEN_ANIM = "throw_shuriken"
+#const KUNAI_ANIM = "throw_kunai"         # must match your animation names
+#const SHURIKEN_ANIM = "throw_shuriken"
 const RELEASE_FRAME = 2                  # frame where the weapon leaves the hand
 
 @export var kunai_scene: PackedScene     # drag kunai.tscn here in the Inspector
 @export var shuriken_scene: PackedScene  # drag shuriken.tscn here
-@export var kunai_count := 3
-@export var shuriken_count := 3
+#@export var kunai_count := 3
+#@export var shuriken_count := 3
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var idle_shape: CollisionShape2D = $CollisionShape2D
@@ -23,18 +23,19 @@ const RELEASE_FRAME = 2                  # frame where the weapon leaves the han
 @onready var attack_area: Area2D = $AttackArea
 @onready var katana_shape: CollisionShape2D = $AttackArea/KatanaShape
 
+@onready var throw_point: Marker2D = $ThrowPoint
 
 var action = ""
 var facing := 1
 var time_left = 0.0
 var health := MAX_HEALTH
 var has_thrown := false
+var throw_type := ""
 
 func _ready() -> void:
+	add_to_group("player")
 	katana_shape.disabled = true
 	attack_area.body_entered.connect(_on_attack_hit)
-	add_to_group("player")
-	update_ammo_hud.call_deferred()
 
 func _on_attack_hit(body: Node2D) -> void:
 	if body.has_method("take_damage"):
@@ -89,14 +90,14 @@ func _physics_process(delta: float) -> void:
 			#idle_shape.disabled = true
 			#katana_shape.disabled = false
 			#animated_sprite.play("tessen")
-			start_attack("katana")
+			start_attack("tessen")
 		
-		elif Input.is_action_just_pressed("kunai") and is_on_floor() and kunai_count > 0:
-			start_throw(KUNAI_ANIM)
+		elif Input.is_action_just_pressed("kunai") and is_on_floor():
+			start_throw("kunai")
 
-		elif Input.is_action_just_pressed("shuriken") and is_on_floor() and shuriken_count > 0:
-			start_throw(SHURIKEN_ANIM)
-			
+		elif Input.is_action_just_pressed("shuriken") and is_on_floor():
+			start_throw("shuriken")
+
 	elif action == "slide":
 		velocity.x = facing * SLIDE_SPEED
 		time_left -= delta
@@ -113,7 +114,7 @@ func _physics_process(delta: float) -> void:
 		
 		if not animated_sprite.is_playing():
 			action = ""
-			idle_shape.disabled = false
+			#idle_shape.disabled = false
 			katana_shape.disabled = true
 			
 	elif action == "throw":
@@ -141,38 +142,26 @@ func start_attack(attack_name: String) -> void:
 	katana_shape.disabled = false             
 	animated_sprite.play(attack_name)
 
-func start_throw(anim_name: String) -> void:
+func start_throw(type: String) -> void:
+	var game_manager = get_tree().get_first_node_in_group("game_manager")
+	if not game_manager.has_weapon(type):
+		return                               # no ammo, no throw
 	action = "throw"
+	throw_type = type
 	has_thrown = false
-	animated_sprite.play(anim_name)
+	animated_sprite.play("throw_" + type)    # throw_kunai / throw_shuriken
 
 func throw_weapon() -> void:
 	has_thrown = true
-	var weapon
-	if animated_sprite.animation == KUNAI_ANIM:
-		weapon = kunai_scene.instantiate()
-		kunai_count -= 1
-	else:
-		weapon = shuriken_scene.instantiate()
-		shuriken_count -= 1
-
+	var scene = kunai_scene if throw_type == "kunai" else shuriken_scene
+	var weapon = scene.instantiate()
 	weapon.direction = facing
 	get_tree().current_scene.add_child(weapon)
-	weapon.global_position = global_position + Vector2(30 * facing, -50)
-	update_ammo_hud()
+	var spot = throw_point.position
+	spot.x = abs(spot.x) * facing          # mirrors it when facing left
+	weapon.global_position = to_global(spot)
+	get_tree().get_first_node_in_group("game_manager").use_weapon(throw_type)
 
-func add_ammo(type: String, amount: int) -> void:
-	if type == "kunai":
-		kunai_count += amount
-	else:
-		shuriken_count += amount
-	update_ammo_hud()
-
-func update_ammo_hud() -> void:
-	var hud = get_tree().current_scene.get_node_or_null("HUD")
-	if hud:
-		hud.set_kunai(kunai_count)
-		hud.set_shuriken(shuriken_count)
 
 func take_damage(amount: int) -> void:
 	if action == "dead":

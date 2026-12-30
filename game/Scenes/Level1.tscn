@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://ccqwdrpcoh26d" path="res://Scenes/ninja.tscn" id="4_ubfni"]
 [ext_resource type="Texture2D" uid="uid://c5ne5q0w788td" path="res://Assets/props_red/props_red/skull_pile.png" id="5_ug0sv"]
 [ext_resource type="Texture2D" uid="uid://ch3owkdt06abl" path="res://Assets/props_red/props_red/signpost.png" id="6_0wsr5"]
+[ext_resource type="PackedScene" uid="uid://cj1cna0b3ey6v" path="res://Scenes/kunai_throw.tscn" id="6_jgorv"]
 [ext_resource type="Texture2D" uid="uid://b16d1hie6t6hn" path="res://Assets/props_red/props_red/torii_gate.png" id="7_jgorv"]
+[ext_resource type="PackedScene" uid="uid://f3ajidbrpbus" path="res://Scenes/shuriken_throw.tscn" id="7_q1ws5"]
 [ext_resource type="PackedScene" uid="uid://ddgyqld5eiwpx" path="res://Scenes/grass.tscn" id="8_q1ws5"]
 [ext_resource type="Texture2D" uid="uid://c5gdewdn4ehn6" path="res://Assets/props_red/props_red/bamboo_cluster.png" id="9_yji5v"]
 [ext_resource type="PackedScene" uid="uid://cmcbjd5n56gt3" path="res://Scenes/killzone.tscn" id="10_ulvkb"]
@@ -441,6 +443,8 @@ use_kinematic_bodies = true
 [node name="Ninja" parent="." unique_id=1346357906 instance=ExtResource("4_ubfni")]
 position = Vector2(56.966232, -16.092155)
 scale = Vector2(0.3917225, 0.38837725)
+kunai_scene = ExtResource("6_jgorv")
+shuriken_scene = ExtResource("7_q1ws5")
 
 [node name="Camera2D" type="Camera2D" parent="Ninja" unique_id=1023697859]
 position = Vector2(-0.049, -65.445)

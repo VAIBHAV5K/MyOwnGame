@@ -551,6 +551,9 @@ script = ExtResource("1_4jd58")
 kunai_scene = ExtResource("2_60xg2")
 shuriken_scene = ExtResource("3_3q26r")
 
+[node name="ThrowPoint" type="Marker2D" parent="." unique_id=1018447820]
+position = Vector2(12.61779, -47.66721)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=633374354]
 z_index = 5
 position = Vector2(2, -45)
