@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bn1h2vo82oewm"]
 
 [ext_resource type="Texture2D" uid="uid://doubcq4snmdio" path="res://Assets/weapon_animations/shuriken_pickup_idle.png" id="1_bt8nw"]
+[ext_resource type="Script" uid="uid://dttj7nam3otv" path="res://Scripts/projectile.gd" id="1_l5nd2"]
 [ext_resource type="Texture2D" uid="uid://cx3ibrfwh2t4o" path="res://Assets/weapon_animations/shuriken_spin.png" id="2_uycbm"]
-[ext_resource type="Script" uid="uid://dbiiol07brtet" path="res://Scripts/shuriken.gd" id="3_uycbm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bt8nw"]
 atlas = ExtResource("1_bt8nw")
@@ -180,13 +180,13 @@ _data = {
 
 [node name="shuriken" type="Area2D" unique_id=767485780]
 collision_mask = 2
+script = ExtResource("1_l5nd2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1683045182]
 sprite_frames = SubResource("SpriteFrames_by6mn")
 autoplay = "default"
 frame = 2
 frame_progress = 0.4308634
-script = ExtResource("3_uycbm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1168872804]
 shape = SubResource("CircleShape2D_bt8nw")

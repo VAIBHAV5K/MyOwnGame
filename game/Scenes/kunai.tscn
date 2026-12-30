@@ -179,13 +179,14 @@ _data = {
 }
 
 [node name="kunai" type="Area2D" unique_id=1562408431]
-collision_mask = 2
+collision_layer = 0
+collision_mask = 7
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1713071356]
 sprite_frames = SubResource("SpriteFrames_g6nrw")
-animation = &"idle"
+animation = &"throw"
 autoplay = "idle"
-frame_progress = 0.081486605
+frame_progress = 0.088023
 script = ExtResource("3_4cp2t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1521845628]
@@ -195,4 +196,5 @@ shape = SubResource("RectangleShape2D_jd3x1")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1953865623]
 libraries/ = SubResource("AnimationLibrary_enpky")
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_entered" from="." to="AnimatedSprite2D" method="_on_kunai_body_entered"]

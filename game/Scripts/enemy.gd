@@ -6,16 +6,19 @@ const SPEED = 40.0
 
 @export var patrol_distance := 120.0
 @export var wait_time := 1.0
-@export var health := 2
+@export var max_health := 100
 @export var detect_range := 180.0    # starts coming for you inside this
 @export var attack_range := 45.0     # close enough to swing
 @export var attack_cooldown := 1.0   # pause between swings
+@export var damage := 20
+
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var floor_check: RayCast2D = $FloorCheck
 @onready var wall_check: RayCast2D = $WallCheck
 
-
+var health := 0
+var health_bar: ProgressBar
 var start_x := 0.0
 var direction := 1     
 var wait_left := 0.0
@@ -29,6 +32,9 @@ var player: Node2D
 func _ready() -> void:
 	start_x = position.x
 	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.frame_changed.connect(_on_frame_changed)
+	health = max_health
+	make_health_bar()
 
 #func _physics_process(delta: float) -> void:
 #	if not is_on_floor():
@@ -145,15 +151,47 @@ func set_direction(new_direction: int) -> void:
 	floor_check.force_raycast_update()
 	wall_check.force_raycast_update()
 
-func take_damage() -> void:
+#func take_damage() -> void:
+#	if is_dead:
+#		return
+#	health -= 1
+#	is_attacking = false
+#	if health <= 0:
+#		is_dead = true
+#		sprite.play("death")
+#		game_manager.add_kills()
+#	else:
+#		is_hurt = true
+#		sprite.play("hurt")
+
+func make_health_bar() -> void:
+	health_bar = ProgressBar.new()
+	health_bar.show_percentage = false
+	health_bar.max_value = max_health
+	health_bar.value = health
+	health_bar.size = Vector2(32, 4)
+	health_bar.position = Vector2(-16, -96)    # above his head
+
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(0.1, 0.05, 0.05)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(0.75, 0.08, 0.12)
+	health_bar.add_theme_stylebox_override("background", back)
+	health_bar.add_theme_stylebox_override("fill", fill)
+	add_child(health_bar)
+
+func take_damage(amount: int) -> void:
 	if is_dead:
 		return
-	health -= 1
+	health -= amount
+	health_bar.value = health
 	is_attacking = false
 	if health <= 0:
 		is_dead = true
+		health_bar.hide()
+		$CollisionShape2D.set_deferred("disabled", true)
+		set_physics_process(false)      # weapons fly past a dead body
 		sprite.play("death")
-		game_manager.add_kills()
 	else:
 		is_hurt = true
 		sprite.play("hurt")
@@ -166,3 +204,16 @@ func _on_animation_finished() -> void:
 	elif is_attacking:
 		is_attacking = false
 		cooldown_left = attack_cooldown
+
+func _on_frame_changed() -> void:
+	# frame 3 is the moment the blade swings forward
+	if not is_attacking or sprite.animation != "attack" or sprite.frame != 3:
+		return
+	if player == null:
+		return
+
+	var gap = player.global_position - global_position
+	var in_front = gap.x * direction > -10
+	if in_front and abs(gap.x) <= attack_range + 15 and abs(gap.y) <= 60:
+		player.take_damage(damage)
+		

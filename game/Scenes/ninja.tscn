@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bunkn2gfi8rce" path="res://Scripts/ninja.gd" id="1_4jd58"]
 [ext_resource type="Texture2D" uid="uid://bkse7i3i8uk1n" path="res://Assets/characters/ninja/ninja_attack.png" id="1_xw4fr"]
+[ext_resource type="PackedScene" uid="uid://s471t3ffxtgg" path="res://Scenes/kunai.tscn" id="2_60xg2"]
 [ext_resource type="Texture2D" uid="uid://bouj7q31dfndb" path="res://Assets/shinobi/shinobi_attackcombo.png" id="2_xw4fr"]
+[ext_resource type="PackedScene" uid="uid://bn1h2vo82oewm" path="res://Scenes/shuriken.tscn" id="3_3q26r"]
 [ext_resource type="Texture2D" uid="uid://bu4sb5ldhpr62" path="res://Assets/shinobi/shinobi_idle.png" id="3_4jd58"]
 [ext_resource type="Texture2D" uid="uid://dv8h8ed8e5afk" path="res://Assets/shinobi/shinobi_jump.png" id="4_5uqdw"]
+[ext_resource type="Texture2D" uid="uid://pkqjuvwwjn7m" path="res://Assets/shinobi/shinobi_death.png" id="4_m7j3o"]
+[ext_resource type="Texture2D" uid="uid://dlmc8nwor3npe" path="res://Assets/shinobi/shinobi_hurt.png" id="5_gdaph"]
 [ext_resource type="Texture2D" uid="uid://bo73d1rvje83t" path="res://Assets/shinobi/shinobi_katana.png" id="5_m7j3o"]
 [ext_resource type="Texture2D" uid="uid://c05m6jp3yv0eh" path="res://Assets/shinobi/shinobi_run.png" id="6_gdaph"]
 [ext_resource type="Texture2D" uid="uid://bt08b44tmdmhu" path="res://Assets/shinobi/shinobi_slide.png" id="7_60xg2"]
@@ -58,6 +62,42 @@ region = Rect2(768, 0, 192, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_38moi"]
 atlas = ExtResource("2_xw4fr")
 region = Rect2(960, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60xg2"]
+atlas = ExtResource("4_m7j3o")
+region = Rect2(0, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3q26r"]
+atlas = ExtResource("4_m7j3o")
+region = Rect2(192, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tphnv"]
+atlas = ExtResource("4_m7j3o")
+region = Rect2(384, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3pa2u"]
+atlas = ExtResource("4_m7j3o")
+region = Rect2(576, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h787t"]
+atlas = ExtResource("4_m7j3o")
+region = Rect2(768, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1ps0"]
+atlas = ExtResource("4_m7j3o")
+region = Rect2(960, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uqdw"]
+atlas = ExtResource("5_gdaph")
+region = Rect2(0, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7j3o"]
+atlas = ExtResource("5_gdaph")
+region = Rect2(192, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdaph"]
+atlas = ExtResource("5_gdaph")
+region = Rect2(384, 0, 192, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nycs6"]
 atlas = ExtResource("3_4jd58")
@@ -277,6 +317,43 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_60xg2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3q26r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tphnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3pa2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h787t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1ps0")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uqdw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7j3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdaph")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_nycs6")
 }, {
 "duration": 1.0,
@@ -435,8 +512,28 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lc3pp")
 }],
-"loop": 1,
-"name": &"throw",
+"loop": 0,
+"name": &"throw_kunai",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0teve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42er7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inoij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqfa0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lc3pp")
+}],
+"loop": 0,
+"name": &"throw_shuriken",
 "speed": 10.0
 }]
 
@@ -451,14 +548,17 @@ z_index = 12
 scale = Vector2(0.71327865, 0.71327865)
 collision_layer = 2
 script = ExtResource("1_4jd58")
+kunai_scene = ExtResource("2_60xg2")
+shuriken_scene = ExtResource("3_3q26r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=633374354]
 z_index = 5
 position = Vector2(2, -45)
 sprite_frames = SubResource("SpriteFrames_wljgo")
-animation = &"slide"
+animation = &"throw_shuriken"
 autoplay = "idle"
-frame_progress = 0.01766127
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942117492]
 z_index = 5
