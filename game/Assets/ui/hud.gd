@@ -6,6 +6,9 @@ extends CanvasLayer
 @onready var kunai_label: Label = $Card/KunaiLabel
 @onready var shuriken_label: Label = $Card/ShurikenLabel
 
+func _ready() -> void:
+	set_player_name(PlayerData.player_name)
+
 func set_player_name(player_name: String) -> void:
 	name_label.text = player_name.to_upper()
 

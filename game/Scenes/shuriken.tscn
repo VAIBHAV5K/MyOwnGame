@@ -80,7 +80,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_kw2eb")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"idle",
 "speed": 10.0
 }, {
 "frames": [{
@@ -187,9 +187,8 @@ type = "shuriken"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1683045182]
 sprite_frames = SubResource("SpriteFrames_by6mn")
-autoplay = "default"
-frame = 2
-frame_progress = 0.4308634
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1168872804]
 shape = SubResource("CircleShape2D_bt8nw")
