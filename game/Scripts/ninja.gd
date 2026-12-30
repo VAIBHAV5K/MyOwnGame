@@ -23,6 +23,10 @@ const RELEASE_FRAME = 2                  # frame where the weapon leaves the han
 @onready var attack_area: Area2D = $AttackArea
 @onready var katana_shape: CollisionShape2D = $AttackArea/KatanaShape
 
+@onready var death: AudioStreamPlayer2D = $Death
+@onready var hit: AudioStreamPlayer2D = $Hit
+@onready var throw_sfx: AudioStreamPlayer2D = $ThrowSFX
+
 @onready var throw_point: Marker2D = $ThrowPoint
 
 var action = ""
@@ -141,6 +145,7 @@ func start_attack(attack_name: String) -> void:
 	attack_area.scale = Vector2(facing, 1) 
 	katana_shape.disabled = false             
 	animated_sprite.play(attack_name)
+	throw_sfx.play()
 
 func start_throw(type: String) -> void:
 	var game_manager = get_tree().get_first_node_in_group("game_manager")
@@ -181,6 +186,8 @@ func take_damage(amount: int) -> void:
 	if health == 0:
 		action = "dead"
 		animated_sprite.play("death")
+		death.play()
 	else:
 		action = "hurt"
 		animated_sprite.play("hurt")
+		hit.play()

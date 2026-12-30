@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://gvwq8tbmlx1n"]
+
+[ext_resource type="Script" uid="uid://0g852hj2t5ny" path="res://Assets/title/title.gd" id="1_2f5v6"]
+[ext_resource type="Texture2D" uid="uid://c1kd63k2r05b5" path="res://Assets/title/sky.png" id="2_d8sj2"]
+[ext_resource type="Texture2D" uid="uid://bmv6hn5rr5jqv" path="res://Assets/title/mountains.png" id="3_7tky0"]
+[ext_resource type="Texture2D" uid="uid://f3xe0eswuxae" path="res://Assets/title/ninja_idle.png" id="4_3ksi3"]
+[ext_resource type="Texture2D" uid="uid://k62wn83ql0u3" path="res://Assets/title/banner.png" id="5_h47qn"]
+[ext_resource type="AudioStream" uid="uid://dhvisiartdg7p" path="res://Assets/crimson_moon_audio/menu_theme.wav" id="6_hqsvp"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("4_3ksi3")
+region = Rect2(0, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("4_3ksi3")
+region = Rect2(192, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("4_3ksi3")
+region = Rect2(384, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("4_3ksi3")
+region = Rect2(576, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("4_3ksi3")
+region = Rect2(768, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("4_3ksi3")
+region = Rect2(960, 0, 192, 128)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="SystemFont" id="font"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Serif")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_yfc70"]
+
+[sub_resource type="StyleBoxFlat" id="edit"]
+content_margin_left = 8.0
+bg_color = Color(0.1, 0.03, 0.05, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.59, 0.17, 1)
+
+[sub_resource type="StyleBoxFlat" id="btn"]
+bg_color = Color(0.85, 0.77, 0.6, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.11, 0.02, 0.03, 1)
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.97, 0.9, 0.72, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.19, 0.24, 1)
+
+[node name="Title" type="Control" unique_id=1889279567]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.405, 2.405)
+script = ExtResource("1_2f5v6")
+game_scene = "uid://cufci385o641h"
+
+[node name="Sky" type="TextureRect" parent="." unique_id=1344221202]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+texture = ExtResource("2_d8sj2")
+expand_mode = 1
+
+[node name="Mountains" type="TextureRect" parent="." unique_id=1924574913]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+texture = ExtResource("3_7tky0")
+expand_mode = 1
+
+[node name="Ground" type="ColorRect" parent="." unique_id=1341692853]
+layout_mode = 0
+offset_top = 238.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.047, 0.016, 0.03, 1)
+
+[node name="GroundEdge" type="ColorRect" parent="." unique_id=2006376612]
+layout_mode = 0
+offset_top = 236.0
+offset_right = 480.0
+offset_bottom = 238.0
+mouse_filter = 2
+color = Color(0.42, 0.08, 0.13, 1)
+
+[node name="Ninja" type="AnimatedSprite2D" parent="." unique_id=865602359]
+position = Vector2(350, 126)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Banner" type="TextureRect" parent="." unique_id=930913449]
+texture_filter = 2
+layout_mode = 0
+offset_left = 24.0
+offset_top = 4.0
+offset_right = 240.0
+offset_bottom = 244.0
+mouse_filter = 2
+texture = ExtResource("5_h47qn")
+expand_mode = 1
+
+[node name="TitleTop" type="Label" parent="." unique_id=227239568]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 26.0
+offset_right = 232.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.96, 0.89, 0.78, 1)
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 32
+text = "NIGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleBottom" type="Label" parent="." unique_id=877147611]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 60.0
+offset_right = 232.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0.96, 0.89, 0.78, 1)
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 32
+text = "SHINOBI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Prompt" type="Label" parent="." unique_id=1166179013]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 116.0
+offset_right = 232.0
+offset_bottom = 132.0
+theme_override_colors/font_color = Color(0.91, 0.72, 0.38, 1)
+theme_override_fonts/font = SubResource("SystemFont_yfc70")
+theme_override_font_sizes/font_size = 17
+text = "Thanks For Playing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="." unique_id=1794172469]
+layout_mode = 0
+offset_left = 600.8316
+offset_top = 135.96674
+offset_right = 748.8316
+offset_bottom = 163.96674
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("edit")
+theme_override_styles/focus = SubResource("edit")
+placeholder_text = "Type here..."
+max_length = 10
+
+[node name="PlayButton" type="Button" parent="." unique_id=969176604]
+layout_mode = 0
+offset_left = 627.4428
+offset_top = 176.29938
+offset_right = 723.4428
+offset_bottom = 204.29938
+focus_mode = 0
+theme_override_colors/font_color = Color(0.16, 0.02, 0.03, 1)
+theme_override_colors/font_focus_color = Color(0.16, 0.02, 0.03, 1)
+theme_override_colors/font_pressed_color = Color(0.55, 0.05, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.02, 0.03, 1)
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("btn")
+theme_override_styles/pressed = SubResource("hover")
+theme_override_styles/hover = SubResource("hover")
+text = "PLAY"
+
+[node name="MenuTheme" type="AudioStreamPlayer2D" parent="." unique_id=1418733193]
+stream = ExtResource("6_hqsvp")
+bus = &"Music"

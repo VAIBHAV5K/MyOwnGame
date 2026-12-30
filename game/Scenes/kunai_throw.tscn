@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dttj7nam3otv" path="res://Scripts/projectile.gd" id="1_w316l"]
 [ext_resource type="Texture2D" uid="uid://b5bgua4kmirrc" path="res://Assets/weapon_animations/kunai_pickup_idle.png" id="2_ohdv0"]
 [ext_resource type="Texture2D" uid="uid://boj10a1m6nv0u" path="res://Assets/weapon_animations/kunai_fly.png" id="3_u3rwm"]
+[ext_resource type="AudioStream" uid="uid://clwlmyao4ssal" path="res://Assets/crimson_moon_audio/sfx_throw.wav" id="4_ohdv0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_37qbi"]
 atlas = ExtResource("2_ohdv0")
@@ -119,3 +120,7 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1521845628]
 position = Vector2(1.5, 0.5)
 shape = SubResource("RectangleShape2D_jd3x1")
+
+[node name="ThrowSFX" type="AudioStreamPlayer2D" parent="." unique_id=885227635]
+stream = ExtResource("4_ohdv0")
+bus = &"SFX"

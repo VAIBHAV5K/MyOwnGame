@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bn24o3neto2f4"]
+
+[ext_resource type="Script" uid="uid://cx8r7mlj5vhrn" path="res://Scripts/exit_gate.gd" id="1_k8qpm"]
+[ext_resource type="Texture2D" uid="uid://b16d1hie6t6hn" path="res://Assets/props_red/props_red/torii_gate.png" id="2_7uk2s"]
+[ext_resource type="AudioStream" uid="uid://b1tm2abp2en11" path="res://Assets/crimson_moon_audio/victory.wav" id="3_7uk2s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mlgv"]
+size = Vector2(215, 316)
+
+[node name="ExitGate" type="Area2D" unique_id=1083438429]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_k8qpm")
+next_level = "uid://0w3upw50l5yt"
+
+[node name="ToriiGate2" type="Sprite2D" parent="." unique_id=1532387251]
+scale = Vector2(3.9270833, 3.9270833)
+texture = ExtResource("2_7uk2s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=844266378]
+position = Vector2(0, 27)
+shape = SubResource("RectangleShape2D_8mlgv")
+
+[node name="Victory" type="AudioStreamPlayer2D" parent="." unique_id=182820851]
+stream = ExtResource("3_7uk2s")
+bus = &"Music"

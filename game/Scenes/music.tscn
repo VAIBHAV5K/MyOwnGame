@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c0pt7xhxgs0jk"]
+
+[ext_resource type="AudioStream" uid="uid://c75xn2ekngxvq" path="res://Assets/crimson_moon_audio/level_theme.wav" id="1_fbmny"]
+
+[node name="Music" type="AudioStreamPlayer2D" unique_id=539250180]
+stream = ExtResource("1_fbmny")
+autoplay = true
+bus = &"Music"

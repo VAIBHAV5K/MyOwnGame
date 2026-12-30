@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bmv6hn5rr5jqv" path="res://Assets/title/mountains.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://k62wn83ql0u3" path="res://Assets/title/banner.png" id="4"]
 [ext_resource type="Texture2D" uid="uid://f3xe0eswuxae" path="res://Assets/title/ninja_idle.png" id="5"]
+[ext_resource type="AudioStream" uid="uid://dhvisiartdg7p" path="res://Assets/crimson_moon_audio/menu_theme.wav" id="6_gojst"]
 
 [sub_resource type="AtlasTexture" id="f0"]
 atlas = ExtResource("5")
@@ -216,3 +217,7 @@ theme_override_styles/normal = SubResource("btn")
 theme_override_styles/pressed = SubResource("hover")
 theme_override_styles/hover = SubResource("hover")
 text = "PLAY"
+
+[node name="MenuTheme" type="AudioStreamPlayer2D" parent="." unique_id=1418733193]
+stream = ExtResource("6_gojst")
+bus = &"Music"

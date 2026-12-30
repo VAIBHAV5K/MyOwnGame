@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://yswudpa82myp" path="res://Assets/grunt/grunt/grunt_hurt.png" id="3_1dp5w"]
 [ext_resource type="Texture2D" uid="uid://co1p5lyim8krs" path="res://Assets/grunt/grunt/grunt_idle.png" id="4_auwsv"]
 [ext_resource type="Texture2D" uid="uid://b54jgfst0tl6u" path="res://Assets/grunt/grunt/grunt_walk.png" id="5_8uf12"]
+[ext_resource type="AudioStream" uid="uid://ccetcaeyjc32w" path="res://Assets/crimson_moon_audio/sfx_enemy_death.wav" id="7_1dp5w"]
+[ext_resource type="AudioStream" uid="uid://3ilbatyvjqq2" path="res://Assets/crimson_moon_audio/sfx_hit.wav" id="8_auwsv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_po0sg"]
 atlas = ExtResource("1_0830c")
@@ -247,9 +249,10 @@ size = Vector2(63, 89)
 [node name="Enemy" type="CharacterBody2D" unique_id=1791004327]
 collision_layer = 4
 script = ExtResource("1_ghaa6")
-health = 3
 detect_range = 140.0
 attack_range = 25.0
+attack_cooldown = 0.5
+damage = 30
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=101443516]
 sprite_frames = SubResource("SpriteFrames_a6sir")
@@ -271,3 +274,11 @@ target_position = Vector2(0, 30)
 
 [node name="WallCheck" type="RayCast2D" parent="." unique_id=1128102213]
 target_position = Vector2(23, 0)
+
+[node name="Death" type="AudioStreamPlayer2D" parent="." unique_id=961366404]
+stream = ExtResource("7_1dp5w")
+bus = &"SFX"
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="." unique_id=1996875698]
+stream = ExtResource("8_auwsv")
+bus = &"SFX"

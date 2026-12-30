@@ -10,6 +10,8 @@ const SPEED = 40.0
 @export var attack_cooldown := 1.0   # pause between swings
 @export var damage := 20
 
+@onready var death: AudioStreamPlayer2D = $Death
+@onready var hit: AudioStreamPlayer2D = $Hit
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var floor_check: RayCast2D = $FloorCheck
@@ -33,7 +35,8 @@ func _ready() -> void:
 	sprite.frame_changed.connect(_on_frame_changed)
 	health = max_health
 	make_health_bar()
-
+	add_to_group("enemy")
+	
 #func _physics_process(delta: float) -> void:
 #	if not is_on_floor():
 #		velocity += get_gravity() * delta
@@ -191,9 +194,11 @@ func take_damage(amount: int) -> void:
 		set_deferred("collision_layer", 0)
 		set_physics_process(false)      # weapons fly past a dead body
 		sprite.play("death")
+		death.play()
 	else:
 		is_hurt = true
 		sprite.play("hurt")
+		hit.play()
 
 func _on_animation_finished() -> void:
 	if is_dead:

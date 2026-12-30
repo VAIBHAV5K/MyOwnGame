@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dttj7nam3otv" path="res://Scripts/projectile.gd" id="1_h7lvc"]
 [ext_resource type="Texture2D" uid="uid://doubcq4snmdio" path="res://Assets/weapon_animations/shuriken_pickup_idle.png" id="2_eqcur"]
 [ext_resource type="Texture2D" uid="uid://cx3ibrfwh2t4o" path="res://Assets/weapon_animations/shuriken_spin.png" id="3_tmoqg"]
+[ext_resource type="AudioStream" uid="uid://clwlmyao4ssal" path="res://Assets/crimson_moon_audio/sfx_throw.wav" id="4_eqcur"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bt8nw"]
 atlas = ExtResource("2_eqcur")
@@ -114,9 +115,12 @@ damage = 20
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1683045182]
 sprite_frames = SubResource("SpriteFrames_by6mn")
+animation = &"throw"
 autoplay = "default"
-frame = 2
-frame_progress = 0.4308634
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1168872804]
 shape = SubResource("CircleShape2D_bt8nw")
+
+[node name="ThrowSFX" type="AudioStreamPlayer2D" parent="." unique_id=711289159]
+stream = ExtResource("4_eqcur")
+bus = &"SFX"

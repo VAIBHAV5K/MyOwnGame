@@ -35,6 +35,7 @@ extends Area2D
 @export var life_time := 2.0      # disappears after this many seconds
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var throw_sfx: AudioStreamPlayer2D = $ThrowSFX
 
 var direction := 1                # the ninja sets this: 1 = right, -1 = left
 
@@ -42,6 +43,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	sprite.flip_h = direction < 0
 	sprite.play("throw")          # the flying/spinning animation
+	throw_sfx.play()
 
 func _physics_process(delta: float) -> void:
 	position.x += speed * direction * delta

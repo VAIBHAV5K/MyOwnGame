@@ -14,6 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://bt08b44tmdmhu" path="res://Assets/shinobi/shinobi_slide.png" id="7_60xg2"]
 [ext_resource type="Texture2D" uid="uid://cq504da2gr0e1" path="res://Assets/shinobi/shinobi_tessen.png" id="8_3q26r"]
 [ext_resource type="Texture2D" uid="uid://do82r74cirs05" path="res://Assets/shinobi/shinobi_throw.png" id="9_tphnv"]
+[ext_resource type="AudioStream" uid="uid://ccetcaeyjc32w" path="res://Assets/crimson_moon_audio/sfx_enemy_death.wav" id="15_tphnv"]
+[ext_resource type="AudioStream" uid="uid://3ilbatyvjqq2" path="res://Assets/crimson_moon_audio/sfx_hit.wav" id="16_3suwf"]
+[ext_resource type="AudioStream" uid="uid://clwlmyao4ssal" path="res://Assets/crimson_moon_audio/sfx_throw.wav" id="17_3suwf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3suwf"]
 atlas = ExtResource("1_xw4fr")
@@ -586,3 +589,15 @@ position = Vector2(19.420189, -36.34952)
 scale = Vector2(1.9552978, 1.9552978)
 shape = SubResource("RectangleShape2D_4jd58")
 disabled = true
+
+[node name="Death" type="AudioStreamPlayer2D" parent="." unique_id=241585045]
+stream = ExtResource("15_tphnv")
+bus = &"SFX"
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="." unique_id=742211520]
+stream = ExtResource("16_3suwf")
+bus = &"SFX"
+
+[node name="ThrowSFX" type="AudioStreamPlayer2D" parent="." unique_id=1875517617]
+stream = ExtResource("17_3suwf")
+bus = &"SFX"
