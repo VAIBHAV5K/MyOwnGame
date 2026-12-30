@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -400.0
 const SLIDE_SPEED = 220.0
 const SLIDE_TIME = 0.45
 const DASH_SPEED = 600
+const MAX_HEALTH = 100
 
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -19,7 +20,7 @@ const DASH_SPEED = 600
 var action = ""
 var facing := 1
 var time_left = 0.0
-
+var health := MAX_HEALTH
 
 func _ready() -> void:
 	katana_shape.disabled = true
@@ -99,7 +100,17 @@ func _physics_process(delta: float) -> void:
 			action = ""
 			idle_shape.disabled = false
 			katana_shape.disabled = true
+	
+	elif action == "hurt":
+		velocity.x = 0
+		if not animated_sprite.is_playing():
+			action = ""
 
+	elif action == "dead":
+		velocity.x = 0
+		if not animated_sprite.is_playing():
+			get_tree().reload_current_scene()
+	
 	move_and_slide()
 	
 func start_attack(attack_name: String) -> void:

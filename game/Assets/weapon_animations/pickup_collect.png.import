@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cj3psg1y2w61y"
-path="res://.godot/imported/grunt_walk.png-89a691f8f073551e83b68693b2ee62ac.ctex"
+uid="uid://bng7gft80ipyw"
+path="res://.godot/imported/pickup_collect.png-6539b3eab827d137952d5366a52bc3ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scripts/grunt/grunt/grunt_walk.png"
-dest_files=["res://.godot/imported/grunt_walk.png-89a691f8f073551e83b68693b2ee62ac.ctex"]
+source_file="res://Assets/weapon_animations/pickup_collect.png"
+dest_files=["res://.godot/imported/pickup_collect.png-6539b3eab827d137952d5366a52bc3ba.ctex"]
 
 [params]
 

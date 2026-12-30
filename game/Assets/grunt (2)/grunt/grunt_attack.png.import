@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cut26s5kqfbh0"
-path="res://.godot/imported/grunt_death.png-31383af380eaa185940ad1948ab6c0e8.ctex"
+uid="uid://b3e4sn8qqilsy"
+path="res://.godot/imported/grunt_attack.png-101e405bacc42c1f2db40c16a48f632f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scripts/grunt/grunt/grunt_death.png"
-dest_files=["res://.godot/imported/grunt_death.png-31383af380eaa185940ad1948ab6c0e8.ctex"]
+source_file="res://Assets/grunt (2)/grunt/grunt_attack.png"
+dest_files=["res://.godot/imported/grunt_attack.png-101e405bacc42c1f2db40c16a48f632f.ctex"]
 
 [params]
 

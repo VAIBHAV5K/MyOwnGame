@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var game_manager: Node = $"../GameManager"
+
 const SPEED = 40.0
 
 @export var patrol_distance := 120.0
@@ -151,6 +153,7 @@ func take_damage() -> void:
 	if health <= 0:
 		is_dead = true
 		sprite.play("death")
+		game_manager.add_kills()
 	else:
 		is_hurt = true
 		sprite.play("hurt")

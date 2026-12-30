@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://bn1h2vo82oewm"]
+
+[ext_resource type="Texture2D" uid="uid://doubcq4snmdio" path="res://Assets/weapon_animations/shuriken_pickup_idle.png" id="1_bt8nw"]
+[ext_resource type="Texture2D" uid="uid://cx3ibrfwh2t4o" path="res://Assets/weapon_animations/shuriken_spin.png" id="2_uycbm"]
+[ext_resource type="Script" uid="uid://dbiiol07brtet" path="res://Scripts/shuriken.gd" id="3_uycbm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt8nw"]
+atlas = ExtResource("1_bt8nw")
+region = Rect2(0, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uycbm"]
+atlas = ExtResource("1_bt8nw")
+region = Rect2(32, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5nd2"]
+atlas = ExtResource("1_bt8nw")
+region = Rect2(64, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpuj6"]
+atlas = ExtResource("1_bt8nw")
+region = Rect2(96, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phkjy"]
+atlas = ExtResource("1_bt8nw")
+region = Rect2(128, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t8og"]
+atlas = ExtResource("1_bt8nw")
+region = Rect2(160, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vd11"]
+atlas = ExtResource("1_bt8nw")
+region = Rect2(192, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw2eb"]
+atlas = ExtResource("1_bt8nw")
+region = Rect2(224, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g28di"]
+atlas = ExtResource("2_uycbm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1ls6"]
+atlas = ExtResource("2_uycbm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqmfo"]
+atlas = ExtResource("2_uycbm")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhl5i"]
+atlas = ExtResource("2_uycbm")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_by6mn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt8nw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uycbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5nd2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpuj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phkjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t8og")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vd11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kw2eb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g28di")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1ls6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqmfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhl5i")
+}],
+"loop": 1,
+"name": &"throw",
+"speed": 25.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bt8nw"]
+radius = 13.0
+
+[sub_resource type="Animation" id="Animation_l5nd2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_hpuj6"]
+resource_name = "pickup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.13333334),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.13333334),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.93333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_phkjy"]
+_data = {
+&"RESET": SubResource("Animation_l5nd2"),
+&"pickup": SubResource("Animation_hpuj6")
+}
+
+[node name="shuriken" type="Area2D" unique_id=767485780]
+collision_mask = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1683045182]
+sprite_frames = SubResource("SpriteFrames_by6mn")
+autoplay = "default"
+frame = 2
+frame_progress = 0.4308634
+script = ExtResource("3_uycbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1168872804]
+shape = SubResource("CircleShape2D_bt8nw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=466555272]
+libraries/ = SubResource("AnimationLibrary_phkjy")
+
+[connection signal="body_entered" from="." to="AnimatedSprite2D" method="_on_shuriken_body_entered"]
