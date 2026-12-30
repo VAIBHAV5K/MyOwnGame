@@ -4,6 +4,27 @@
 [ext_resource type="Texture2D" uid="uid://cusd5gqcurr88" path="res://Assets/ui/card.png" id="2"]
 [ext_resource type="Texture2D" uid="uid://4txvybs6wquf" path="res://Assets/ui/health_fill.png" id="3"]
 
+[sub_resource type="FontFile" id="FontFile_m4x7e"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/11/0/ascent = 0.0
+cache/0/11/0/descent = 0.0
+cache/0/11/0/underline_position = 0.0
+cache/0/11/0/underline_thickness = 0.0
+cache/0/11/0/scale = 1.0
+
 [node name="HUD" type="CanvasLayer" unique_id=685387009]
 layer = 10
 script = ExtResource("1")
@@ -75,5 +96,73 @@ offset_bottom = 64.0
 theme_override_colors/font_color = Color(0.16, 0.04, 0.04, 1)
 theme_override_font_sizes/font_size = 11
 text = "0"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ShurikenLabel3" type="Label" parent="Card" unique_id=1861553559]
+layout_mode = 0
+offset_left = 14.654983
+offset_top = 101.99866
+offset_right = 87.929886
+offset_bottom = 117.99866
+theme_override_colors/font_color = Color(1, 0.97746533, 0.9986141, 1)
+theme_override_font_sizes/font_size = 11
+text = "A       ↑       D"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ShurikenLabel4" type="Label" parent="Card" unique_id=994159710]
+layout_mode = 0
+offset_left = 12.896383
+offset_top = 112.55024
+offset_right = 88.51609
+offset_bottom = 128.55023
+theme_override_colors/font_color = Color(1, 0.97746533, 0.9986141, 1)
+theme_override_fonts/font = SubResource("FontFile_m4x7e")
+theme_override_font_sizes/font_size = 11
+text = "←               →"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ShurikenLabel5" type="Label" parent="Card" unique_id=1042044675]
+layout_mode = 0
+offset_left = 29.309963
+offset_top = 87.92988
+offset_right = 60.37853
+offset_bottom = 103.92988
+theme_override_colors/font_color = Color(1, 0.97746533, 0.9986141, 1)
+theme_override_fonts/font = SubResource("FontFile_m4x7e")
+theme_override_font_sizes/font_size = 11
+text = "Space"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ShurikenLabel6" type="Label" parent="Card" unique_id=1507217478]
+layout_mode = 0
+offset_left = 117.82604
+offset_top = 83.826485
+offset_right = 210.44551
+offset_bottom = 152.82649
+theme_override_colors/font_color = Color(1, 0.97746533, 0.9986141, 1)
+theme_override_fonts/font = SubResource("FontFile_m4x7e")
+theme_override_font_sizes/font_size = 11
+text = "Shift: Slide
+F:       Kunai
+G:      Shuriken
+"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ShurikenLabel7" type="Label" parent="Card" unique_id=1167088716]
+layout_mode = 0
+offset_left = 12.310183
+offset_top = 126.61903
+offset_right = 177.03217
+offset_bottom = 195.61903
+theme_override_colors/font_color = Color(1, 0.97746533, 0.9986141, 1)
+theme_override_fonts/font = SubResource("FontFile_m4x7e")
+theme_override_font_sizes/font_size = 11
+text = "Left Mouse Button:    Katana
+Right Mouse Button:  Tessen"
 vertical_alignment = 1
 clip_text = true
